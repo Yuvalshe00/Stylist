@@ -14,3 +14,4 @@ android/app/release
 .idea/
 .vscode/
 .DS_Store
+*.zip

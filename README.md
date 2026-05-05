@@ -2,18 +2,26 @@
 
 Flutter prototype for an iPhone-first, cross-platform app that generates and guides users through home screen and lock screen styling.
 
-## What is included
+## Current frozen scope
 
 - Native Flutter onboarding
 - Home discovery screen
 - Local AI-generator prototype flow
 - Swipe preference learning flow
 - Build Mode step-by-step guide
-- Community marketplace mock
-- Profile, saved packs, and premium CTAs
 - iPhone-style phone preview mockups
 
-The current generator uses local sample data. The Base44 React code was treated as the product prototype and ported into Flutter UI/state instead of being copied directly.
+No Firebase, auth, marketplace, profile, payments, or premium features are active in this phase.
+
+## Architecture
+
+The app is intentionally split into only three top-level areas:
+
+- `lib/core/` - models, mock data, app state, and service contracts
+- `lib/features/` - Home, Generate/Swipe, Build Mode, and onboarding screens
+- `lib/ui/` - shared visual components and theme primitives
+
+The current generator is still mock-backed, but all generation goes through `AiDesignService.generateDesigns`, so a real AI service can replace the mock without rewriting the UI flow.
 
 ## Run locally
 
@@ -34,8 +42,7 @@ You will need macOS + Xcode for the iOS simulator or iPhone deployment.
 
 ## Next engineering steps
 
-1. Run `flutter create .` in this folder if platform folders are missing.
-2. Connect real auth and persistence.
-3. Replace local generator data with an AI backend.
-4. Implement asset export/download for wallpapers and icon packs.
-5. Add real sharing, premium purchases, and community feed backend.
+1. Polish the core generate/swipe/build UX.
+2. Keep the mock AI service until the flow feels smooth.
+3. Add local persistence only after the core loop is stable.
+4. Add backend/real AI later, behind the existing service interface.
